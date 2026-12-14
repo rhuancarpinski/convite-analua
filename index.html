@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Opções de Convite — Analua • 1 Ano ✨</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Great+Vibes&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100dvh;
+      background: radial-gradient(circle at top, #172b6b 0%, #070d24 72%);
+      color: #fdf7e7;
+      font-family: "Montserrat", system-ui, -apple-system, sans-serif;
+      padding: 28px 16px 64px;
+    }
+    .wrap { max-width: 960px; margin: 0 auto; }
+    header {
+      text-align: center;
+      margin-bottom: 30px;
+      padding-bottom: 22px;
+      border-bottom: 1px solid rgba(238, 194, 94, 0.32);
+    }
+    .script-name {
+      font-family: "Great Vibes", cursive;
+      font-size: clamp(2.6rem, 9vw, 3.6rem);
+      color: #fff4b8;
+      line-height: 1.05;
+      text-shadow: 0 4px 20px rgba(238, 194, 94, 0.35);
+    }
+    .subtitle {
+      font-family: "Cinzel", serif;
+      font-size: 0.9rem;
+      letter-spacing: 0.16em;
+      color: #eec25e;
+      margin-top: 4px;
+      text-transform: uppercase;
+    }
+    header p {
+      margin-top: 10px;
+      font-size: 0.88rem;
+      color: rgba(253, 247, 231, 0.82);
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 20px;
+    }
+    .card {
+      background: rgba(16, 29, 79, 0.88);
+      border: 1.5px solid rgba(238, 194, 94, 0.45);
+      border-radius: 22px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.55);
+      transition: transform 0.25s ease, border-color 0.25s ease;
+    }
+    .card:hover {
+      transform: translateY(-4px);
+      border-color: #fff4b8;
+    }
+    .thumb-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 9 / 13;
+      background: #060b1f;
+      overflow: hidden;
+    }
+    .thumb-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .badge {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      background: linear-gradient(135deg, #fbe296, #d4962a);
+      color: #241400;
+      font-weight: 800;
+      font-size: 0.72rem;
+      padding: 5px 11px;
+      border-radius: 999px;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+    }
+    .card-body {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      flex: 1;
+    }
+    .card-title {
+      font-family: "Cinzel", serif;
+      font-size: 1.02rem;
+      color: #fff4b8;
+    }
+    .card-desc {
+      font-size: 0.82rem;
+      color: rgba(253, 247, 231, 0.82);
+      line-height: 1.45;
+      flex: 1;
+    }
+    .btn-row {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 8px;
+    }
+    .btn-gold, .btn-outline {
+      display: block;
+      text-align: center;
+      text-decoration: none;
+      padding: 11px 14px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 0.84rem;
+    }
+    .btn-gold {
+      background: linear-gradient(135deg, #fbe296, #d4962a);
+      color: #241400;
+    }
+    .btn-outline {
+      background: rgba(238, 194, 94, 0.12);
+      border: 1px solid rgba(238, 194, 94, 0.5);
+      color: #fff4b8;
+      font-size: 0.78rem;
+    }
+    .card-soon {
+      border-style: dashed;
+      border-color: rgba(238, 194, 94, 0.35);
+      background: rgba(12, 22, 60, 0.55);
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 36px 20px;
+      min-height: 320px;
+      gap: 10px;
+    }
+    .soon-icon { font-size: 2.2rem; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <h1 class="script-name">Analua • 1 ano</h1>
+      <p class="subtitle">Vitrine de Opções do Convite Interativo</p>
+      <p>Toque em qualquer opção abaixo para testar a abertura completa com som e botões interativos! 🍎✨</p>
+    </header>
+
+    <div class="grid">
+      <!-- OPÇÃO 1 -->
+      <article class="card">
+        <div class="thumb-wrap">
+          <img src="./opcao1/assets/menina-analua.jpg" alt="Opção 1 — Livro 3D + Foto 3D" />
+          <span class="badge">Opção 1</span>
+        </div>
+        <div class="card-body">
+          <h2 class="card-title">Livro 3D + Foto Encantada</h2>
+          <p class="card-desc">Abertura com vídeo 3D do livro abrindo na floresta + foto 3D da Analua com brilho mágico pulsando na maçã e cartão interativo.</p>
+          <div class="btn-row">
+            <a class="btn-gold" href="./opcao1/">▶ Abrir Opção 1</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- OPÇÃO 2 -->
+      <article class="card">
+        <div class="thumb-wrap">
+          <img src="./opcao2/assets/poster-livro.jpg" alt="Opção 2 — Livro 3D + Menina 3D Animada" />
+          <span class="badge">Opção 2</span>
+        </div>
+        <div class="card-body">
+          <h2 class="card-title">Livro 3D + Princesinha 3D Acenando</h2>
+          <p class="card-desc">Vídeo 3D do livro abrindo + vídeo animado da princesinha 3D sorrindo e dando tchauzinho com os bichinhos até o cartão final.</p>
+          <div class="btn-row">
+            <a class="btn-gold" href="./opcao2/">▶ Abrir Opção 2</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- OPÇÃO 3 -->
+      <article class="card">
+        <div class="thumb-wrap">
+          <img src="./opcao3/assets/poster-analua-real.jpg" alt="Opção 3 — Livro Realista + Analua Real" />
+          <span class="badge">Opção 3</span>
+        </div>
+        <div class="card-body">
+          <h2 class="card-title">Livro Realista + Analua Real</h2>
+          <p class="card-desc">Abertura com livro realista de cinema na floresta ensolarada + vídeo real da Analua sorrindo e acenando + cartão interativo.</p>
+          <div class="btn-row">
+            <a class="btn-gold" href="./opcao3/">▶ Abrir Opção 3</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- OPÇÃO 4 -->
+      <article class="card" style="border-color: #ffd97d;">
+        <div class="thumb-wrap">
+          <img src="./opcao4/assets/poster-filme-narrado.jpg" alt="Opção 4 — Filme Narrado com Lip-Sync" />
+          <span class="badge">Opção 4 ★</span>
+        </div>
+        <div class="card-body">
+          <h2 class="card-title">Filme Narrado (5 Cenas + Voz)</h2>
+          <p class="card-desc">Analua real abrindo o envelope mágico, falando em 5 cenas (casinha, balanço, bolo e tchauzinho) com lip-sync + cartão interativo final.</p>
+          <div class="btn-row">
+            <a class="btn-gold" href="./opcao4/">▶ Abrir Opção 4</a>
+            <a class="btn-outline" href="./opcao4/assets/filme_analua_narrado.mp4?v=6" download="convite_analua_opcao4.mp4">⬇ Baixar Vídeo MP4</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- OPÇÃO 6 -->
+      <article class="card" style="border-color: #ffd97d;">
+        <div class="thumb-wrap">
+          <img src="./opcao6/assets/poster-filme-opcao6.jpg?v=1" alt="Opção 6 — Conto de Fadas Completo (7 Cenas + Espelho)" />
+          <span class="badge">Opção 6 ★ Novo</span>
+        </div>
+        <div class="card-body">
+          <h2 class="card-title">Conto de Fadas Completo (7 Cenas + Narrador)</h2>
+          <p class="card-desc">Livro "Era Uma Vez" com narrador, maçã mágica "Convite Especial", Analua real na casinha, bosque, data dourada na floresta, bolo, 7 anões e Espelho Interativo!</p>
+          <div class="btn-row">
+            <a class="btn-gold" href="./opcao6/">▶ Abrir Opção 6</a>
+            <a class="btn-outline" href="./opcao6/assets/filme_analua_opcao6.mp4?v=1" download="convite_analua_opcao6.mp4">⬇ Baixar Vídeo MP4</a>
+          </div>
+        </div>
+      </article>
+
+
+    </div>
+  </div>
+</body>
+</html>

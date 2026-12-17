@@ -17,7 +17,7 @@ const CONVITE_CONFIG = {
   sapatoTamanho: "Tamanho 20",
 
   // Opcional: número com DDI+DDD (ex.: "5511999999999") para abrir direto na sua conversa
-  whatsappNumero: "",
+  whatsappNumero: "5541985091066",
 
   // Opcional: caminho para MP3 próprio (ex.: "assets/musica.mp3")
   customAudioUrl: "",
@@ -424,38 +424,35 @@ class FairytaleDirector {
     this.transitionBurstDone = false;
     this.cardRevealed = false;
     this.els.envelopePrompts.classList.add("fade-out");
+    if (this.els.scene1Vignette) this.els.scene1Vignette.style.opacity = "0";
+    if (this.els.btnSkipStory) this.els.btnSkipStory.classList.remove("hidden");
 
-    // Destrava os 2 vídeos dentro do gesto de clique (compatibilidade total iOS Safari)
-    if (this.els.vidGirl) {
-      this.els.vidGirl.muted = true;
-      this.els.vidGirl.currentTime = 0;
-      const p2 = this.els.vidGirl.play();
-      if (p2 && p2.then) {
-        p2.then(() => {
-          if (!this.girlVideoStarted) {
-            this.els.vidGirl.pause();
-            this.els.vidGirl.currentTime = 0;
-          }
-        }).catch(() => {});
-      }
+    // Música de fundo bem suave para destacar a vozinha narrada da Analua!
+    if (this.audio.ctx && this.audio.masterGain && !this.audio.isMuted) {
+      this.audio.masterGain.gain.setTargetAtTime(0.14, this.audio.ctx.currentTime, 0.25);
     }
 
     if (this.els.vidBook) {
-      this.els.vidBook.muted = true;
+      this.els.vidBook.muted = this.audio.isMuted;
+      this.els.vidBook.volume = 1.0;
       this.els.vidBook.currentTime = 0;
-      this.els.vidBook.play().catch(() => {});
+      this.els.vidBook.play().catch(() => {
+        // Fallback caso algum navegador restrinja som no 1º frame
+        this.els.vidBook.muted = true;
+        this.els.vidBook.play().catch(() => {});
+      });
     }
-
-    // Brilho dourado suave saindo do livro ao tocar
-    this.spawnGentleSealDissolve(this.W * 0.62, this.H * 0.63);
   }
 
   skipToCard() {
     this.state = "card";
-    this.seqTime = 20;
+    this.seqTime = 99;
     if (this.els.vidBook) this.els.vidBook.pause();
-    if (this.els.vidGirl) this.els.vidGirl.pause();
     if (this.els.goldenBloom) this.els.goldenBloom.style.opacity = "0";
+    if (this.els.btnSkipStory) this.els.btnSkipStory.classList.add("hidden");
+    if (this.audio.ctx && this.audio.masterGain && !this.audio.isMuted) {
+      this.audio.masterGain.gain.setTargetAtTime(0.42, this.audio.ctx.currentTime, 0.4);
+    }
     this.applySceneStates(0, 0, 1);
     if (!this.cardRevealed) {
       this.cardRevealed = true;
@@ -476,18 +473,18 @@ class FairytaleDirector {
       this.els.vidBook.pause();
       this.els.vidBook.currentTime = 0;
     }
-    if (this.els.vidGirl) {
-      this.els.vidGirl.pause();
-      this.els.vidGirl.currentTime = 0;
-    }
     if (this.els.goldenBloom) {
       this.els.goldenBloom.style.opacity = "0";
+    }
+    if (this.els.scene1Vignette) {
+      this.els.scene1Vignette.style.opacity = "1";
+    }
+    if (this.els.btnSkipStory) {
+      this.els.btnSkipStory.classList.add("hidden");
     }
 
     this.els.scene1Camera.style.transform = "scale(1)";
     this.els.scene1Camera.style.filter = "none";
-    this.els.scene2Camera.style.transform = "scale(1)";
-    this.els.scene2Camera.style.filter = "none";
     this.els.cardContent.classList.remove("revealed");
     this.els.btnReplay.classList.add("hidden");
     this.els.envelopePrompts.classList.remove("fade-out");
@@ -501,13 +498,14 @@ class FairytaleDirector {
     this.wScene3 = w3;
 
     const setEl = (el, w, interactive) => {
+      if (!el) return;
       el.style.opacity = w.toFixed(4);
       el.style.visibility = w > 0.004 ? "visible" : "hidden";
       el.style.pointerEvents = interactive ? "auto" : "none";
     };
 
-    setEl(this.els.sceneEnvelope, w1, this.state === "idle");
-    setEl(this.els.sceneStory, w2, this.state === "playing" && w2 > 0.35 && w3 < 0.5);
+    setEl(this.els.sceneEnvelope, w1, this.state === "idle" || (this.state === "playing" && w1 > 0.35));
+    setEl(this.els.sceneStory, 0, false);
     setEl(this.els.sceneCard, w3, w3 > 0.65);
   }
 
@@ -566,70 +564,40 @@ class FairytaleDirector {
 
     if (this.state === "playing") {
       this.seqTime += dt;
-      const t = this.seqTime;
+      const vid = this.els.vidBook;
+      const dur = vid && Number.isFinite(vid.duration) && vid.duration > 5 ? vid.duration : 30.0;
+      const t = vid && !vid.paused ? vid.currentTime : this.seqTime;
 
-      // 1. Mergulho suave no brilho das páginas abertas do Livro (4.3s -> 6.1s)
-      const bookZoom = easeInOutCubic(progress(t, 4.3, 6.1));
-      this.cam1.scale = 1.0 + bookZoom * 0.2;
-      this.els.scene1Camera.style.transformOrigin = "50% 62%";
-      this.els.scene1Camera.style.transform = `scale(${this.cam1.scale.toFixed(4)})`;
-      this.els.scene1Camera.style.filter =
-        bookZoom > 0.01
-          ? `blur(${(bookZoom * 4.5).toFixed(2)}px) brightness(${(1 + bookZoom * 0.28).toFixed(3)})`
-          : "none";
-
-      // 2. Dispara o Clipe 2 (Analua real animada 5.03s) aos 4.8s
-      if (t >= 4.8 && !this.girlVideoStarted) {
-        this.girlVideoStarted = true;
-        if (this.els.vidGirl) {
-          this.els.vidGirl.currentTime = 0;
-          this.els.vidGirl.play().catch(() => {});
-        }
-      }
-
-      // 3. Transição cinematográfica dourada Livro -> Analua (4.8s -> 6.15s) SEM bolinhas/pontinhos sobre o rosto!
-      const d12 = easeInOutSine(progress(t, 4.8, 6.15));
-      const bloom12 = Math.sin(clamp01((t - 4.7) / 1.6) * Math.PI);
-
-      const girlEnter = 1 - easeOutCubic(progress(t, 4.8, 6.5));
-      const girlExit = easeInOutSine(progress(t, 9.0, 11.2));
-      this.cam2.scale = 1.0 + girlEnter * 0.08 + girlExit * 0.06;
-      this.els.scene2Camera.style.transformOrigin = "50% 48%";
-      this.els.scene2Camera.style.transform = `scale(${this.cam2.scale.toFixed(4)})`;
-      this.els.scene2Camera.style.filter =
-        girlEnter > 0.01
-          ? `blur(${(girlEnter * 3.0).toFixed(2)}px) brightness(${(1 + girlEnter * 0.22).toFixed(3)})`
-          : "none";
-
-      // 4. Transição suave da Analua -> Moldura Interativa Final (9.0s -> 11.2s)
-      const d23 = easeInOutSine(progress(t, 9.0, 11.2));
-      const bloom23 = Math.sin(clamp01((t - 8.9) / 2.4) * Math.PI) * 0.55;
+      const fadeStart = Math.max(dur - 1.9, 1.0);
+      const fadeEnd = dur;
+      const d13 = easeInOutSine(progress(t, fadeStart, fadeEnd));
+      const bloomEnd = Math.sin(clamp01((t - fadeStart) / (fadeEnd - fadeStart)) * Math.PI) * 0.45;
 
       if (this.els.goldenBloom) {
-        const bloomAlpha = Math.max(bloom12 * 0.85, bloom23);
-        this.els.goldenBloom.style.opacity = bloomAlpha.toFixed(4);
+        this.els.goldenBloom.style.opacity = bloomEnd.toFixed(4);
       }
 
-      const settle3 = 1 - easeOutCubic(progress(t, 9.0, 11.6));
+      const settle3 = 1 - easeOutCubic(progress(t, fadeStart, fadeEnd + 0.5));
       this.cam3.scale = 1 + settle3 * 0.045;
       this.els.scene3Camera.style.transform = `scale(${this.cam3.scale.toFixed(4)})`;
 
-      const w1 = 1 - d12;
-      const w2 = d12 * (1 - d23);
-      const w3 = d23;
-      this.applySceneStates(w1, w2, w3);
+      const w1 = 1 - d13;
+      const w3 = d13;
+      this.applySceneStates(w1, 0, w3);
 
-      // 5. Revela textos e botões interativos do convite aos 10.0s
-      if (t >= 10.0 && !this.cardRevealed) {
+      if (t >= fadeStart + 0.7 && !this.cardRevealed) {
         this.cardRevealed = true;
         this.els.cardContent.classList.add("revealed");
         this.els.btnReplay.classList.remove("hidden");
+        if (this.els.btnSkipStory) this.els.btnSkipStory.classList.add("hidden");
+        if (this.audio.ctx && this.audio.masterGain && !this.audio.isMuted) {
+          this.audio.masterGain.gain.setTargetAtTime(0.42, this.audio.ctx.currentTime, 0.6);
+        }
       }
 
-      if (t >= 11.8) {
+      if ((vid && vid.ended) || t >= dur + 0.35) {
         this.state = "card";
-        if (this.els.vidBook) this.els.vidBook.pause();
-        if (this.els.vidGirl) this.els.vidGirl.pause();
+        if (vid) vid.pause();
         if (this.els.goldenBloom) this.els.goldenBloom.style.opacity = "0";
         this.applySceneStates(0, 0, 1);
       }
@@ -838,13 +806,12 @@ class FairytaleDirector {
       const y = m.v * this.H;
       const twinkle = 0.25 + 0.75 * (0.5 + 0.5 * Math.sin(this.worldTime * m.phaseSpeed + m.phase));
 
-      // Na Cena 2 (Analua real), oculta 100% das bolinhas flutuantes para nunca passar no rosto dela;
-      // na Cena 3, mantém os vagalumes apenas nas bordas florais para leitura limpa
+      // Mantém o vídeo 100% limpo sem bolinhas sobre o rosto da Analua durante a reprodução
       const inCardCenter =
         m.u > 0.17 && m.u < 0.83 && m.v > 0.20 && m.v < 0.84;
       const cardAttenuation = inCardCenter ? 1 - this.wScene3 * 0.82 : 1;
-      const girlAttenuation = 1 - this.wScene2;
-      const alpha = 0.62 * twinkle * cardAttenuation * girlAttenuation;
+      const videoAttenuation = this.state === "playing" ? 1 - this.wScene1 : 1;
+      const alpha = 0.62 * twinkle * cardAttenuation * videoAttenuation;
       if (alpha <= 0.005) continue;
 
       const grad = ctx.createRadialGradient(x, y, 0, x, y, m.size * 3.2);
@@ -939,8 +906,8 @@ document.addEventListener("DOMContentLoaded", () => {
     scene1Camera: document.getElementById("scene1-camera"),
     scene2Camera: document.getElementById("scene2-camera"),
     scene3Camera: document.getElementById("scene3-camera"),
+    scene1Vignette: document.getElementById("scene1-vignette"),
     vidBook: document.getElementById("vid-book"),
-    vidGirl: document.getElementById("vid-girl"),
     goldenBloom: document.getElementById("golden-bloom"),
     envelopeTrigger: document.getElementById("envelope-trigger"),
     envelopePrompts: document.getElementById("envelope-prompts"),
@@ -959,8 +926,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   // 3. Pré-carregamento da capa do livro e da moldura final antes de liberar o palco
   const preloadAssets = [
-    "assets/poster-livro-real.jpg",
-    "assets/poster-analua-real.jpg",
+    "assets/poster-filme-opcao6.jpg?v=2",
     "assets/scene3-frame.jpg",
   ];
 
@@ -1011,6 +977,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   els.btnSound.addEventListener("click", () => {
     const muted = audio.toggleMute();
+    if (els.vidBook) els.vidBook.muted = muted;
     els.iconSoundOn.classList.toggle("hidden", muted);
     els.iconSoundOff.classList.toggle("hidden", !muted);
   });
@@ -1078,7 +1045,10 @@ document.addEventListener("DOMContentLoaded", () => {
       ? `https://wa.me/${phoneClean}?text=${encodeURIComponent(mensagem)}`
       : `https://api.whatsapp.com/send?text=${encodeURIComponent(mensagem)}`;
 
-    window.open(waUrl, "_blank", "noopener,noreferrer");
+    const opened = window.open(waUrl, "_blank", "noopener,noreferrer");
+    if (!opened) {
+      window.location.href = waUrl;
+    }
     closeAllModals();
   });
 

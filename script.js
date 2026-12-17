@@ -1035,10 +1035,10 @@ document.addEventListener("DOMContentLoaded", () => {
     const textoCriancas = criancas === "0" ? "sem crianças" : `${criancas} criança(s)`;
 
     const mensagem =
-      `🍎✨ Olá! Confirmando presença no aniversário de *${CONVITE_CONFIG.idade}* da *${CONVITE_CONFIG.nome}*!\n\n` +
-      `👑 *Convidado(s):* ${nomeConvidado}\n` +
-      `👨‍👩‍👧 *Quantidade:* ${adultos} adulto(s), ${textoCriancas}\n` +
-      `📅 *Data:* ${CONVITE_CONFIG.dataCurta} às ${CONVITE_CONFIG.horario} (${CONVITE_CONFIG.localNome})`;
+      `Olá! Confirmando presença no aniversário de *${CONVITE_CONFIG.idade}* da *${CONVITE_CONFIG.nome}*!\n\n` +
+      `*Convidado(s):* ${nomeConvidado}\n` +
+      `*Quantidade:* ${adultos} adulto(s), ${textoCriancas}\n` +
+      `*Data:* ${CONVITE_CONFIG.dataCurta} às ${CONVITE_CONFIG.horario} (${CONVITE_CONFIG.localNome})`;
 
     const phoneClean = (CONVITE_CONFIG.whatsappNumero || "").replace(/\D/g, "");
     const waUrl = phoneClean
